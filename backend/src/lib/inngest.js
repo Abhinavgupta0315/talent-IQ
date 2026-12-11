@@ -1,6 +1,6 @@
 import { Inngest } from "inngest";
 import { connectDB } from "./db.js";
-import user from "../models/user.js";
+import User from "../models/user.js";
 
 export const inngest = new Inngest({ id: "talent-iq" });
 const syncUser = inngest.createFunction(
@@ -12,8 +12,8 @@ const syncUser = inngest.createFunction(
         const {id, email_addresses, first_name, last_name, image_url} = event.data
 
         const newUser = {
-            clerkID:id,
-            email:email_addresses,
+            clerkId:id,
+            email:email_addresses[0]?.email_address,
             name: '${first_name || ""} ${last_name || ""}',
             profileImage:image_url
         }
@@ -29,7 +29,7 @@ const deleteUserFromDB = inngest.createFunction(
         await connectDB()
 
         const {id} = event.data
-        await User.deleteOne({clerkID:id});
+        await Userser.deleteOne({clerkID:id});
     }
 )
 
