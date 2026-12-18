@@ -1,4 +1,4 @@
-//import sessionRoutes from "./routes/sessionRoutes.js";
+import sessionRoutes from "./routes/sessionRoutes.js";
 import express from "express";
 import {ENV} from "./lib/env.js";
 import path from  "path";
@@ -22,7 +22,7 @@ app.use("/api/chat", chatRoutes)
 app.get("/health", (req, res) =>{
     res.status(200).json({ msg: "api is up and running"});
 }); 
-//app.use("/api/sessions", sessionRoutes);
+app.use("/api/sessions", sessionRoutes);
 if(ENV.NODE_ENV === "production"){
     app.use(express.static(path.join(__dirname,"../frontend/dist")));
     app.get("/{*any}", (req, res) => {

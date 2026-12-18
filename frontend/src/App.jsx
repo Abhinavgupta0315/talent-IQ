@@ -1,20 +1,30 @@
-import {Show,  SignInButton,SignOutButton ,UserButton } from '@clerk/react'
-import './App.css'
+import { useUser } from "@clerk/react";
+import { Navigate, Route, Routes } from "react-router";
+import { Toaster } from "react-hot-toast";
+import HomePage from "./pages/HomePage";
+import DashboardPage from "./pages/DashboardPage";
+import ProblemsPage from "./pages/ProblemsPage";
+import ProblemPage from "./pages/ProblemPage";
+import SessionPage from "./pages/SessionPage";
 
 function App() {
+  const { isSignedIn, isLoaded } = useUser();
+
+  if (!isLoaded) return null;
+
   return (
     <>
-      <h1>Welcome to the app</h1>
-      <Show when="signed-out">
-        <SignInButton mode="modal"/>
-      </Show>
+      <Routes>
+        <Route path="/" element={!isSignedIn ? <HomePage /> : <Navigate to="/dashboard" />} />
+        <Route path="/dashboard" element={isSignedIn ? <DashboardPage /> : <Navigate to="/" />} />
+        <Route path="/problems" element={isSignedIn ? <ProblemsPage /> : <Navigate to="/" />} />
+        <Route path="/problem/:id" element={isSignedIn ? <ProblemPage /> : <Navigate to="/" />} />
+        <Route path="/session/:id" element={isSignedIn ? <SessionPage /> : <Navigate to="/" />} />
+      </Routes>
 
-      <Show when="signed-in">
-        <SignOutButton/>
-        <UserButton/>
-      </Show>
+      <Toaster toastOptions={{ duration: 3000 }} />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

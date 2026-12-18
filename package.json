@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/Abhinavgupta0315/talent-IQ#readme",
   "dependencies": {
+    "@stream-io/node-sdk": "^0.7.12",
     "inngest": "^4.27.0"
   }
 }
