@@ -18,6 +18,7 @@
     "axios": "^1.22.0",
     "canvas-confetti": "^1.9.4",
     "daisyui": "^5.8.3",
+    "dompurify": "^3.5.1",
     "lucide-react": "^1.94.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
